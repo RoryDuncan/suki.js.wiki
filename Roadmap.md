@@ -7,6 +7,6 @@
 - [x] Events sub module
 - [x] Gamestate module
 - [x] Tweening module
-- [ ] Keyboard module
+- [x] Keyboard module
 - [ ] World Representation module
 - [ ] Asset Loading module
