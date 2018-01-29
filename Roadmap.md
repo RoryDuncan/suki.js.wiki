@@ -8,5 +8,5 @@
 - [x] Gamestate module
 - [x] Tweening module
 - [x] Keyboard module
-- [ ] World Representation module
+- [x] World Representation module
 - [ ] Asset Loading module
