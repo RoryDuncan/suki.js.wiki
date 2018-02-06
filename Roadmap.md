@@ -9,4 +9,4 @@
 - [x] Tweening module
 - [x] Keyboard module
 - [x] World Representation module
-- [ ] Asset Loading module
+- [x] Asset Loading module
