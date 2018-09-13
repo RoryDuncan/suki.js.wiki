@@ -19,12 +19,14 @@ import { suki } from "@roryduncan/suki";
 
 A barebones example of simply importing suki and starting it up is below:
 
-```
+``` js
 
 import { suki } from "@roryduncan/suki";
 
 suki.whenReady(() => suki.start());
 ```
+
+...and that is it. 🎉
 
 ## Next Up
 
