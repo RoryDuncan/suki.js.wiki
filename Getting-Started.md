@@ -1,5 +1,3 @@
-# Getting Started
-
 Below are instructions for getting started with suki.js.
 
 ## Installation

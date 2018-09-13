@@ -1,5 +1,3 @@
-# Suki.js Roadmap
-
 ## v1.0 Roadmap 
 ### :tada: version 1.0 completed 2/5/2018! :tada: 
 
