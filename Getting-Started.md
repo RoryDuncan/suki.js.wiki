@@ -1,0 +1,32 @@
+# Getting Started
+
+Below are instructions for getting started with suki.js.
+
+## Installation
+
+```
+npm install @roryduncan/suki
+```
+
+## Using Suki.js
+
+Suki.js is composed of multiple ES6+ modules. 
+To use the core aspect of suki.js you simply `import` it:
+
+``` js
+import { suki } from "@roryduncan/suki";
+```
+
+A barebones example of simply importing suki and starting it up is below:
+
+```
+
+import { suki } from "@roryduncan/suki";
+
+suki.whenReady(() => suki.start());
+```
+
+## Next Up
+
+Check out the [examples](https://github.com/RoryDuncan/suki.js/tree/master/examples) for the next steps.
+
