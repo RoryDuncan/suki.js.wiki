@@ -7,7 +7,7 @@ The suki module has two exports:
 
 -  `suki`
 
-    An instance of the `Suki` class. `Suki` class is intentionally not exported, as it's intentionally instantiated and exported to prevent confusion and duplication.
+    An instance of the `Suki` class. `Suki` class is not exported, as it's intentionally instantiated and exported to prevent confusion and duplication.
 
 -  `SubSystem`
 
