@@ -4,7 +4,7 @@
 ### Usage
 
 ```
-import { suki, event, SubSystem } from "@roryduncan/suki";
+import { suki, events, SubSystem } from "@roryduncan/suki";
 ```
 
 ### Exports
