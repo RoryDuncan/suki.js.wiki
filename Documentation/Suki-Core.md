@@ -1,6 +1,12 @@
 
 ## `Suki` module
 
+### Usage
+
+```
+import { suki, event, SubSystem } from "@roryduncan/suki";
+```
+
 ### Exports
 
 The suki module has three exports:
@@ -17,11 +23,12 @@ The suki module has three exports:
 
     A mixin class for extending Suki.js. You can use `SubSystem` to easily create a class the hooks into the event lifecycle of `suki.js`
 
+
 ### Event Lifecycle
 
-The event lifecycle - i.e. which events happen when, and how you can hook into them.
+The event lifecycle - i.e. which events happen when, and how you can hook into them. 
 
-You can access all events from the exported `events` enum.
+You can access all events from the exported `events` enum. Knowing the lifecycle will help you to utilize these events usefully.
 
 -  `event.READY` 
 
@@ -45,13 +52,90 @@ You can access all events from the exported `events` enum.
 
 -  `event.PRERENDER`
 
-    todo
+    The first event emitted after a step. Render events may not be emitted 1:1 with each step: if a frame skip occurred renders will not happen (frame skipping). Happens before a render. Use as you see fit.
+    
+-  `event.RENDER`
 
-export const events = {
-  READY: "ready",
-  TICK: "tick",
-  STEP: "step",
-  PRERENDER: "pre-render",
-  RENDER: "render",
-  POSTRENDER: "post-render",
+    Emitted after prerender and before postrender events. In general, you should hook into this event to draw to the canvas.
+    
+-  `event.POSTRENDER`
+
+    Emitted after the render event. Use as you see fit.
+    
+#### Using Events
+
+An event emitter is attached to the `suki` module:
+
+``` js
+suki.events.on(string: eventname, callback);
+```
+
+#### Custom events
+
+The `events` is a fake enum -- really it's just an object with keys matching the event name values that suki expects.
+With that knowledge you can add events simply by using the underlying event emitter:
+
+``` js
+suki.events.on("customevent", callback);
+// some time later...
+// suki.events.trigger("customevent", <eventdata>);
+```
+
+### Extending suki core with `SubSystem`
+
+For time when you need to create or extend suki js, it's suggested you use a SubSystem.
+This is especially true if you think you'll want to hook into many or all of the events of the event lifecycle.
+
+SubSystems allow you to dynamically listen and unlisten to all suki.js events, via the `.mount()` and `.unmount()` methods.
+
+The `SubSystem` export is an _inheritable class mixin_.
+
+#### Usage
+
+``` js
+
+import { SubSystem } from "@roryduncan/suki";
+
+class MyCustomClass extends SubSystem() {
+  
 }
+```
+
+Note that Subsystem is executed in the above example.
+You can pass a class to inherit from if needed:
+
+``` js
+
+class SuperClass { ... }
+
+class MyCustomClass extends SubSystem(SuperClass) {
+  
+}
+```
+
+The class that extends SubSystem() is expected to overwrite virtual methods corrosponding to suki lifecycle events.
+Add any of the following as methods of your class to then have them mounted or unmounted:
+`tick`, `step`, `preRender`, `render`, `postRender`.
+
+The core logic of `.mount()` and `.unmount()` is fairly clear:
+
+``` js
+
+  mount() {
+    if (this.tick)        suki.events.on(events.TICK,         this.tick,         this.data)
+    if (this.step)        suki.events.on(events.STEP,         this.step,         this.data)
+    if (this.preRender)   suki.events.on(events.PRERENDER,    this.preRender,    this.data)
+    if (this.render)      suki.events.on(events.RENDER,       this.render,       this.data)
+    if (this.postRender)  suki.events.on(events.POSTRENDER,   this.postRender,   this.data)
+  }
+  
+  unmount() {
+    
+    if (this.tick)        suki.events.off(events.TICK,          this.tick,         this.data)
+    if (this.step)        suki.events.off(events.STEP,          this.step,         this.data)
+    if (this.preRender)   suki.events.off(events.PRERENDER,     this.preRender,    this.data)
+    if (this.render)      suki.events.off(events.RENDER,        this.render,       this.data)
+    if (this.postRender)  suki.events.off(events.POSTRENDER,    this.postRender,   this.data)
+  }  
+  
+```
