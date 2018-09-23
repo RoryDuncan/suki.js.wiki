@@ -1,3 +1,13 @@
+
+With v1.0 released, I will be using suki and determining the next steps for the framework.
+
+Some ideas of next steps:
+- Implementing puppeteer.js for unit testing
+- Additional modules for functionality that many games tend to use
+  - `PlayableArea` module - constrain gameplay to a certain area of the screen
+- Utilizing Web Worker API for performance improvements
+- Implement the new `OffscreenCanvas`
+
 ## v1.0 Roadmap 
 ### :tada: version 1.0 completed 2/5/2018! :tada: 
 
@@ -9,4 +19,3 @@
 - [x] Keyboard module
 - [x] World Representation module
 - [x] Asset Loading module
-
