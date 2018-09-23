@@ -121,7 +121,7 @@ Removes the tween from the tween manager. **Warning: Not calling `.remove()` may
 
 You may also view the [Using Tweens Example](https://github.com/RoryDuncan/suki.js/tree/master/examples/using-tweens) for further reference.
 
-```
+``` js
 let tween = new Tween();
 
 
