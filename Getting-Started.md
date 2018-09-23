@@ -30,3 +30,5 @@ suki.whenReady(() => suki.start());
 
 Check out the [examples](https://github.com/RoryDuncan/suki.js/tree/master/examples) for the next steps.
 
+Want a full example? [Check out a this repository!](https://github.com/RoryDuncan/raiden-arcade-game)
+
