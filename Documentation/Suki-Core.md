@@ -77,8 +77,10 @@ With that knowledge you can add events simply by using the underlying event emit
 
 ``` js
 suki.events.on("customevent", callback);
+
 // some time later...
-// suki.events.trigger("customevent", <eventdata>);
+
+suki.events.trigger("customevent", <eventdata>);
 ```
 
 ### Extending suki core with `SubSystem`
