@@ -5,7 +5,7 @@ Some ideas of next steps:
 - Implementing puppeteer.js for unit testing
 - Additional modules for functionality that many games tend to use
   - `PlayableArea` module - constrain gameplay to a certain area of the screen
-- Utilizing Web Worker API for performance improvements
+- Utilizing Web Worker API for performance improvements (Not that performance is a problem, yet)
 - Implement the new `OffscreenCanvas`
 - Add projection to `World` class
 
