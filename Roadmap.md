@@ -7,6 +7,7 @@ Some ideas of next steps:
   - `PlayableArea` module - constrain gameplay to a certain area of the screen
 - Utilizing Web Worker API for performance improvements
 - Implement the new `OffscreenCanvas`
+- Add projection to `World` class
 
 ## v1.0 Roadmap 
 ### :tada: version 1.0 completed 2/5/2018! :tada: 
