@@ -15,7 +15,7 @@ To use the core aspect of suki.js you simply `import` it:
 import { suki } from "@roryduncan/suki";
 ```
 
-A barebones example of simply importing suki and starting it up is below:
+A barebones example of importing suki and starting it up is below:
 
 ``` js
 
@@ -26,9 +26,12 @@ suki.whenReady(() => suki.start());
 
 ...and that is it. 🎉
 
+Though all that did was start the render loop.
+Read on ahead to learn how to draw and all the fun stuff.
+
 ## Next Up
 
 Check out the [examples](https://github.com/RoryDuncan/suki.js/tree/master/examples) for the next steps.
 
-Want a full example? [Check out a this repository!](https://github.com/RoryDuncan/raiden-arcade-game)
+Want a full example? [Check out this repository!](https://github.com/RoryDuncan/raiden-arcade-game)
 
